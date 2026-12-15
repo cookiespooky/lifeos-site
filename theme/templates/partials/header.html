@@ -13,6 +13,7 @@
       <a href="{{ .BaseURL }}/#how">{{ or .Settings.nav_how "Как это работает" }}</a>
       {{- if .Settings.nav_demo }}<a href="{{ .BaseURL }}/demo/">{{ .Settings.nav_demo }}</a>{{ end }}
       {{- if .Settings.nav_blog }}<a href="{{ .BaseURL }}/blog/">{{ .Settings.nav_blog }}</a>{{ end }}
+      {{- if .Settings.nav_docs }}<a href="{{ .BaseURL }}/docs/">{{ .Settings.nav_docs }}</a>{{ end }}
     </nav>
     <div class="header-actions">
       {{- if .Settings.apply_label }}
@@ -32,6 +33,7 @@
     <a href="{{ .BaseURL }}/#how">{{ or .Settings.nav_how "Как это работает" }}</a>
       {{- if .Settings.nav_demo }}<a href="{{ .BaseURL }}/demo/">{{ .Settings.nav_demo }}</a>{{ end }}
       {{- if .Settings.nav_blog }}<a href="{{ .BaseURL }}/blog/">{{ .Settings.nav_blog }}</a>{{ end }}
+      {{- if .Settings.nav_docs }}<a href="{{ .BaseURL }}/docs/">{{ .Settings.nav_docs }}</a>{{ end }}
     {{- if .Settings.apply_label }}
     <a href="{{ .BaseURL }}/#start">{{ .Settings.apply_label }}</a>
     {{- end }}

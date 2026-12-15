@@ -2,7 +2,8 @@
 # Пересборка сайта Life OS: выгрузка реестра компонентов из хранилища -> content/ и content-en/ -> dist/.
 # Ничего не коммитит и не публикует: что изменилось, видно в `git diff data/components.json`.
 #   scripts/build.sh            — из хранилища рядом (../life) или из LIFEOS_VAULT
-#   scripts/build.sh --no-vault — собрать из уже лежащего data/components.json (так собирает и GitHub)
+#   scripts/build.sh --no-vault — собрать из уже лежащего data/components.json и src/docs/ (так собирает и GitHub)
+# Без --no-vault базу знаний src/docs/ сначала копирует scripts/sync-docs.sh из кода Life OS (../projects/lifeos).
 # Обе версии сразу: русская в корне dist/, английская (src/en/, config.en.yaml, rules.en.yaml) — в dist/en/.
 # Публикует GitHub Pages: пуш в main собирает этот же скрипт (.github/workflows/pages.yml).
 set -Eeuo pipefail
@@ -22,6 +23,10 @@ if [[ -z "$NO_VAULT" && -f "$VAULT/lifeos.yaml" ]] && command -v lifeos >/dev/nu
   LIFEOS_VAULT="$VAULT" lifeos component export "$ROOT_DIR/data"
 else
   echo "1/3 Реестр не выгружался: беру data/components.json как есть"
+fi
+
+if [[ -z "$NO_VAULT" && -d "${LIFEOS_CODE:-$ROOT_DIR/../projects/lifeos}/site/src/docs" ]]; then
+  scripts/sync-docs.sh   # база знаний /docs/ из кода Life OS; с --no-vault — src/docs/ как есть
 fi
 
 echo "2/3 Страницы"

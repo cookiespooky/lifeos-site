@@ -655,3 +655,11 @@ a.row__title:hover, .row__title a:hover { color: var(--accent); }
 /* Схема статьи блога под заголовком — SVG из `lifeos articles draw` (поле visual); фон и сетка уже в самой картинке. */
 .page__visual { max-width: var(--text); margin: 0 0 40px; }
 .page__visual img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+
+/* База знаний /docs/: навигация по разделам — как в образце сайта кода Life OS */
+.docs-nav { display: grid; gap: .35rem; margin: 0 0 2rem; padding: 0 0 1rem; border-bottom: 1px solid var(--line); }
+.docs-nav__home { font-weight: 600; color: var(--ink, inherit); }
+.docs-nav__group summary { cursor: pointer; color: var(--ink-3); font-size: .92rem; padding: .15rem 0; }
+.docs-nav__group[open] summary { color: inherit; }
+.docs-nav__group a { display: inline-block; margin: .15rem 1rem .15rem 0; color: var(--ink-3); font-size: .92rem; }
+.docs-nav__group a[aria-current="page"] { color: inherit; font-weight: 600; }

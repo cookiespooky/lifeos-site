@@ -43,6 +43,8 @@ writes `llms.txt` from the built pages.
 - English pages (`src/en/*.md`) are written anew, not translated line by line; component texts are in
   `src/en/components.json`, each with `ru_hash` — a changed Russian text fails the build until it is retranslated.
 - `src/drafts/` and `video/` are not in git and not built; `src/blog/` is managed by `lifeos articles` from `life/`.
+- `src/docs/` and `scripts/docs.py` are a copy of the Life OS knowledge base (`../projects/lifeos/site/src/docs/`, `site/scripts/docs.py`):
+  edit there, then `scripts/sync-docs.sh`. A manual's title and slug must differ from every other page of the site.
 
 ## Copy
 

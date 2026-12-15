@@ -22,6 +22,8 @@ theme/assets/styles.css, ни одного стиля в строке. Вид м
 """
 import hashlib, html, json, math, os, re, shutil, sys
 from urllib.parse import urlparse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import docs   # база знаний /docs/ — копия из кода Life OS, scripts/sync-docs.sh
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Язык сборки: `--lang en` собирает английскую версию — тексты из src/en/, перевод реестра из src/en/components.json,
@@ -760,6 +762,10 @@ def main():
         files['blog.md'] = page('page', 'blog', T['blog'], T['blog_desc'], rows_dated(
             [(None, fm['title'], f'/blog/{fm["slug"]}/', f'{date_ru(fm["date"])} · {fm.get("description", "")}')
              for fm, _, _ in posts]))
+
+    # База знаний под /docs/ — только русская: пишется в коде Life OS (site/src/docs/), сюда копируется.
+    if not EN:
+        files.update(docs.pages(ROOT, split, page, errors))
 
     # Названия со сноской: звёздочка встаёт везде, где они названы, — и в текстах из реестра; сама сноска — в подвале
     # (legal_note в config.yaml). Имена файлов и адреса пишутся строчными и под правило не попадают.
