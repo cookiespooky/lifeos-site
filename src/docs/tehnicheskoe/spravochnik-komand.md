@@ -65,7 +65,7 @@ updated: 2026-12-15
 | `lifeos wordstat` | спрос в Яндексе; платно | `top`, `dynamics`, `regions`, `batch`, `tree`, `status` |
 | `lifeos yadirect` | кампания Директа черновиками; запись с `--yes` | `status`, `check`, `push`, `moderate`, `stats`, `reset`, `token`; `--sandbox` |
 | `lifeos post` | очередь постов с одобрением (инструмент `autoposter`) | `check`, `run --dry-run`, `mark` |
-| `lifeos threads` | статистика Threads | `summary`, `viral`, `engaged`, `autoreply` |
+| `lifeos threads` | статистика Threads | `summary`, `viral`, `engaged` |
 
 ## Примеры и проверки
 

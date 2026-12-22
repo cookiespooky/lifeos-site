@@ -53,7 +53,7 @@ lifeos collect --dry-run --json    # что соберётся, ничего н�
 | `--save` | сохранить прогон в `.lifeos/state/collect/` — **там будет переписка**; агент не ставит его без просьбы |
 | `--from <файл>` | повторить сохранённый прогон, ничего не читая и не отмечая |
 | `--prune 30` | удалить сохранённые прогоны старше 30 дней |
-| `--timeout`, `--wait` | сколько ждать источник; недождавшийся доходит позже сам |
+| `--timeout`, `--wait` | таймаут завершает сборщик; после короткого `--wait` он продолжает работу под блокировкой |
 
 В ответе есть `after_review` — команды отметок для каждого источника. Агент выполняет их в самом конце и только для
 разобранного целиком.
@@ -70,3 +70,11 @@ lifeos collect --dry-run --json    # что соберётся, ничего н�
 отметки просмотренного (номера, без текста).
 
 Нет Claude Code и Codex — сводку может разобрать модель по ключу: [[model-po-klyuchu|Разбор моделью по ключу]].
+
+## Collector freshness
+
+Collection now keeps private metadata in `STATE/source-health/metadata.json`: attempt, success, observation date,
+duration and outcome, without correspondence or credentials. A failed or timed-out request preserves the previous
+successful observation. A concurrent collection of the same source is refused until its worker finishes.
+`--list`, `--from` and `--dry-run` do not update this ledger. A vault can provide source-specific freshness limits
+through the `source_freshness` JSON policy file and present its metadata without running collectors.
