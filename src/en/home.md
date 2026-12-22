@@ -18,8 +18,12 @@ Messages, email, documents, tasks, ideas and money are linked into one system th
 - Remembers everything: In an AI chat every conversation starts from zero. Here everything that came in and everything decided is recorded and linked — every day the system knows more about your business.
 - Your data stays with you: Records are kept on your computer or on your own server, as ordinary files. Access keys are stored separately from them.
 - You decide: The system suggests a decision and shows what it is based on. It does not act on it without your confirmation.
-- Low running cost: Repeated work — collecting email, counting money, assembling documents — is programmed and runs without AI. You do not pay for it.
+- Low running cost: Local collection, counting and document assembly do not call AI. Provider subscriptions, API requests, paid sources and hosting have their own costs.
 - Fitted to your business: The system is set up for each business separately: your documents, your deal stages, your rules for counting money.
+
+## What is included
+
+Core: method, agent instructions, local files, tasks and configured sources. Telegram uses separate tg-tool, documents use docgen, Threads posting uses Autoposter. The browser, chat, phone sync and Obsidian plugin require separate lifeos-panel. The deal example below illustrates a custom setup, not a bundled CRM. Other bank and CRM connectors and automatic bank-to-deal matching are not included. Choose an independent backup separately.
 
 ## How it works {#how}
 
@@ -98,11 +102,11 @@ You can ask about your people, work and records in plain words — and get an an
 {{ways How you work with it | rows}}
 - Dashboard: A page in the browser: what needs attention today, work, money, people and tasks. | dashboard.svg | —
 - Obsidian: The same records as plain files in Obsidian — with the dashboard and questions to the system right inside a record. | obsidian.svg | —
-- Telegram bot and mini app: You forward messages and documents to the bot, ask it questions, and open the dashboard right inside Telegram. | telegram.svg | —
+- Intake bot: Forward important messages to your tg-tool bot; browser pages and chat require the separate panel. | telegram.svg | —
 - VS Code or terminal: If you already work with AI in an editor or a terminal, the system plugs in there too. | vscode.svg | —
 
 ### Where to start
 
-The code will be open soon. If you would like to test the system on your own projects, write to me in Telegram.
+The core and separate panel are being prepared for opening. Public clone/install routes and addresses will be verified afterward. If you would like to test the system on your own projects, write to me in Telegram.
 
 - [Write in Telegram](https://t.me/cookiespooky)

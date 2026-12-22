@@ -4,57 +4,39 @@ type: flow
 
 ## What comes in
 
-The system collects what comes in from where it already is. Your usual apps stay in place: the system connects to them.
+Connect only the sources you choose and configure. This lists the distribution, not every application you use.
 
-- Email: Emails from people are read in full, newsletters fold into one line. Nothing changes in the mailbox.
+- Email: Read a configured mailbox without marking messages as read.
   - Gmail: gmail.svg
   - Outlook: outlook.svg
-- Chats: Work chats, messages you forward and comments under your posts — from the apps you already use.
+- Telegram: Forward important messages to a bot; personal-account reading is separately authorized. Requires tg-tool.
   - Telegram: telegram.svg
-  - Slack: slack.svg
-  - WhatsApp: whatsapp.svg
-  - Instagram: instagram.svg
-  - Threads: threads.svg
-- Money: Payments and payouts, read-only. Each payment is matched with a deal and with the invoice it pays.
-  - Stripe: stripe.svg
-  - PayPal: paypal.svg
-- Requests: Enquiries from your website and messages forwarded to your own bot.
-  - Website
-  - Forwarded
-- Documents: Everything sent to you as files. The system reads the text, including scans.
+- Banks: Two supported Russian business-bank readers. Other banks, Stripe, PayPal and automatic bank-to-deal matching are not included.
+- Team tasks: A configured task board; other CRM connectors require custom integration.
+- Documents: Read files; template-based HTML/PDF generation requires separate docgen and a browser for PDF.
   - Invoices
-  - Quotes
-  - Packing lists
-  - Catalogues
+  - Contracts
 
 ## Life OS
 
-Everything that comes in becomes linked records on your computer. From them the system counts, answers and prepares the next step.
+The core works with local files. The selected agent sends the context it reads to its provider; local CLI counting does not call AI.
 
-- Reads: Every message, email and document is read in full, together with its attachments.
-- Matches: Anything new is checked against what is already recorded: the person's history, open tasks, past correspondence, the deal.
-- Records: Each fact becomes a separate record with a link to its source: a payment, an invoice, a promise, a deadline.
-- Counts: Money, deadlines and stages are counted by rules, the same way every time. What the system does not know, it does not fill in.
-- Asks: It does not ask about what is clear. About what is unclear it asks a question and waits for your answer.
-- Keeps: Records stay with you as ordinary text files. They open in any editor and remain yours.
+- Finds: Source records, open tasks and dated decisions within the selected scope.
+- Records: The agent saves agreed facts with sources and labels its own text separately.
+- Counts: Tasks and dates by explicit rules. A semantic payment-to-deal match still needs review.
+- Asks: Unknown data stays unknown until there is a source or an answer.
+- Keeps: Ordinary files on your machine. Configure independent backups separately.
 
 ## What you get
 
-What it all comes together for: what to do, what to send and how the business is going — at any moment, without manual reconciling.
+Files remain readable without a panel. Additional interfaces and external actions are separate choices.
 
-- Tasks: What to do, with whom and by when — from correspondence and documents, not from memory.
+- Tasks: Open items and explicit due dates from your files.
   - Personal
-  - For the team
-- Documents: Finished files from your templates, with details from your records. What is missing, the system names instead of making it up.
+  - Work
+- Documents: HTML or PDF through docgen, reviewed before sending.
   - Contracts
   - Invoices
-  - Sign-offs
-  - Quotes
-- Summary: The state of the business at any moment: who is waiting for an answer, what is overdue, how much came in and how much you are owed.
-- Analytics: Which clients buy more often and for how much, how the business is doing in figures and which posts people read — next to everything else.
-  - RFM
-  - Business analytics
-  - Social media
-- Content: Posts for social media — from what is already recorded, published on schedule to the networks you choose.
-  - Posts
-  - Schedule
+- Summary: An agent reviews selected incoming items on request.
+- Panel: Browser workspace, chat, phone sync and Obsidian plugin require separate lifeos-panel; company dashboards require a custom schema.
+- Content: Drafts and separate Autoposter for Threads. Publishing requires your approval and explicitly enabled sending.

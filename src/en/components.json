@@ -29,10 +29,10 @@
    "human": "Asks for a summary when it is needed and reads the result. There is no schedule: the summary appears on request."
   },
   "telegram": {
-   "ru_hash": "2aaf5c8fae",
+   "ru_hash": "bf2355573e",
    "title": "Messages from Telegram",
-   "summary": "Work chats and forwarded messages reach the system through a separate bot.",
-   "how": "The owner has a bot of their own. It is added to a work chat as a member, and the owner forwards personal messages to it — with a few words, if something should be done with the message. The system does not read private correspondence: it sees only what was forwarded to it. Everything received is stored encrypted, and only the owner has the key.",
+   "summary": "The separate tg-tool receives forwarded bot messages; personal-account reading is separately authorized.",
+   "how": "Forward important items to a bot or add it to selected groups. Account reading is a separate tg-tool mode, not the default. Inbox files and attachments may persist locally; storage encryption is configured independently.",
    "human": "Adds the bot to the right chats and forwards it what matters. The rest stays private."
   },
   "mail": {
@@ -50,10 +50,10 @@
    "human": "Asks a question and decides what to keep from the answer: one tap turns the answer into tasks and records."
   },
   "documents": {
-   "ru_hash": "da61202c64",
+   "ru_hash": "0db65acf4a",
    "title": "Document from a template",
-   "summary": "A contract, an invoice or an annex is assembled from the document record and a template into a file ready to send.",
-   "how": "The document record says who the parties are, what it is about and for how much. Company details come from the records about organisations; the amount in words and the number are filled in automatically. Before assembling, the system checks that every field is filled and names what is missing — it does not make up what is not there.",
+   "summary": "Separate docgen builds HTML or PDF from a template and document data.",
+   "how": "Requires separate docgen; PDF also needs a supported browser. Fields come from supplied data or records using an explicit dictionary. Validation reports missing fields; the owner reviews the result before sending.",
    "human": "Says which document is needed and with whom. Checks the finished file before sending it."
   },
   "doc-template": {
@@ -106,10 +106,10 @@
    "human": "Opens the day and writes into it whatever seems useful. Nothing has to be filled in daily."
   },
   "home": {
-   "ru_hash": "cf602b372a",
+   "ru_hash": "5547810be4",
    "title": "Home page",
-   "summary": "One page shows what matters: tasks for today, the calendar, money, the state of your website and your services.",
-   "how": "The page is built from blocks. Which blocks to show and where to take the data from is written in one settings file shared by the computer and the phone. The numbers are not stored on the page itself: they are read from your records at the moment of display, so they cannot drift apart.",
+   "summary": "The separate panel shows the blocks selected by the owner.",
+   "how": "Requires separate lifeos-panel. Blocks read permitted records or cached snapshots; dates and incomplete sources can affect figures. Pages are configured in the vault; owner-specific summaries are not bundled core features.",
    "human": "Looks and taps: tick a task, open a day, refresh the data. Nothing needs to be typed in."
   },
   "calendar": {
@@ -127,17 +127,17 @@
    "human": "Writes and edits pages as plain text. The domain and the hosting are their own."
   },
   "deals": {
-   "ru_hash": "e048856a7c",
+   "ru_hash": "6c77710ca7",
    "title": "Deals by stage",
-   "summary": "Each deal has its own page: client, stage, who runs it; everything that happened with it gathers there by itself.",
-   "how": "A payment, a delivery, an invoice, a contract — each fact has its own record with a link to the deal and to the source: a document or someone’s words. The deal page is built from them: revenue, payments, what has been shipped, the history by date. What the system does not know, it does not fill in, but says plainly: “profit is not calculated, such and such data is missing”.",
+   "summary": "Deal pages are a custom business setup, not a bundled public-core CRM.",
+   "how": "Record types, stages and rules are defined for each business. The panel is separate; the owner company schema is not in this public release. Other CRMs need custom connectors; no universal automatic bank-to-deal matcher is included.",
    "human": "Forwards the correspondence and documents of the deal and answers questions when something does not add up."
   },
   "today": {
-   "ru_hash": "3a8e6b0a90",
+   "ru_hash": "a8b3ba4212",
    "title": "The “Today” page",
-   "summary": "A list of what needs action: forgotten deals, overdue payments, unpaid invoices, missing documents.",
-   "how": "The page is recalculated from the deal records. A deal with no movement for longer than the set period goes to “forgotten”, a client payment past its due date goes to “overdue”, a deal without a required document goes to “missing”. The rules — how many days count as forgotten, which documents are required — are written in one place, in the settings.",
+   "summary": "A page in the separate panel combines selected blocks; company rules are configured separately.",
+   "how": "Requires separate lifeos-panel and vault pages. Tasks come from records and source snapshots may be stale. Forgotten-deal and missing-document lists require a custom business schema not bundled with the public core.",
    "human": "Opens the page and goes down the list. Sets the rules once."
   },
   "kinds": {
@@ -148,10 +148,10 @@
    "human": "Tells how the business works and what they want to see every day. The AI proposes the description and the tabs; the person corrects it in their own words."
   },
   "money": {
-   "ru_hash": "61db9796df",
+   "ru_hash": "76df00fbed",
    "title": "Money: plan and actual",
-   "summary": "How much came in and went out, how much you are owed and how much you owe, the goal for the year and how you are moving towards it.",
-   "how": "The page is calculated from the records of payments and invoices: income and spending by month against the plan, profit by deal, tax by quarter, money to receive and to pay. The currency stays as it is in the document. An amount known only from someone’s words is marked as such.",
+   "summary": "Core readers support two Russian business banks; plan-versus-actual needs a custom schema.",
+   "how": "The core reads configured bank sources. Other banks require a custom connector. Deal, tax and budget reports require a separate setup and source review; automatic matching of every payment to a deal is not included.",
    "human": "Checks the figures against the bank and confirms what was recorded from words."
   },
   "staff-tasks": {
@@ -183,10 +183,10 @@
    "human": "Connects each network once. Asks for an analysis of the posts that took off when there are enough of them, and decides which conclusions to trust."
   },
   "phone": {
-   "ru_hash": "1dd5be9ffc",
+   "ru_hash": "1ea75fdf1c",
    "title": "Phone",
-   "summary": "The same records, tasks and home page — on the phone, synced with a button.",
-   "how": "The phone and the computer exchange changes directly when you press the button. Anything deleted goes to the trash for a month; if one record was changed on both sides, both versions are kept. What must not travel to the phone — the archive, other people’s data — is set by a list. The dashboard in the phone’s browser keeps a copy of its last state: offline it opens with the old data, new records and edits wait on the phone and go out by themselves when the connection returns; a record changed on the computer in the meantime is not overwritten.",
+   "summary": "Phone intake uses a separate bot; browser pages, chat and sync require the separate panel.",
+   "how": "Intake requires tg-tool. Browser pages, chat and sync require lifeos-panel, a running computer, connection setup and HTTPS for remote access. Core installation does not include or connect the panel. Sync conflicts are checked separately.",
    "human": "Presses the sync button when both devices are nearby."
   }
  }
