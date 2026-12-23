@@ -51,7 +51,7 @@ updated: 2026-12-15
 | команда | что делает | основное |
 |---|---|---|
 | `lifeos sber` | операции Сбербизнеса, только чтение | `check`, `setup <p12>`, `token`, `accounts`, `seen`, `--from`, `--account` |
-| `lifeos vtb` | операции ВТБ Бизнеса, только чтение; не проверено вживую | `check`, `login`, `accounts`, `seen` |
+| `lifeos vtb` | локальная диагностика ВТБ Бизнеса. Чтение счетов и операций отключено | `check`, `login`, `accounts`, `seen` |
 | `lifeos mp` | маркетплейсы, только чтение | `key`, `ping`, `check`, `money`, `day`, `seen`; `wb`, `ozon`, `ym`, `avito` |
 | `lifeos vk` | сообщения сообщества VK | `check`, `groups`, `seen`, `--back` |
 | `lifeos max` | рабочие чаты Max | `check`, `chats`, `seen`, `--back` |

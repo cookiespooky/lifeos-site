@@ -47,7 +47,7 @@ lifeos keys --tool mail         # только ключи одной коман�
 | `REGRU_LOGIN`, `REGRU_PASSWORD`, `REGRU_TOKEN` | REG.RU | логин; альтернативный пароль API; токен облака |
 | `MAX_TOKEN` | Max | Max → бот для партнёров |
 | доступ Сбера | банк | `lifeos sber setup` |
-| доступ ВТБ | банк | `lifeos vtb login` |
+| настройки ВТБ | [[banki|Банки]] | `lifeos vtb check` проверяет их локально. Чтение отключено |
 | ключи маркетплейсов | WB, Ozon, Маркет, Авито | `lifeos mp key wb` (`ozon`, `ym`, `avito`) |
 
 На macOS пароль почты можно держать в Связке ключей — см. [[pochta|Почта]].
