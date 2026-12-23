@@ -39,7 +39,7 @@ updated: 2026-12-15
 | команда | что делает | основное |
 |---|---|---|
 | `lifeos collect` | все подключённые источники одним JSON | `--list`, имена источников, `--match`, `--save`, `--from`, `--prune` |
-| `lifeos bot` | бот для входящих (инструмент `tg-tool`) | `pull`, `seen`, `status`, `say`, `send --yes`, `answer`, `keys` |
+| `lifeos bot` | бот для входящих (инструмент `tg-tool`) | `availability --json`, `pull`, `seen`, `status`, `say`, `send --yes`, `answer`, `keys` |
 | `lifeos tg` | аккаунт Telegram, только чтение (`tg-tool`) | `login`, `--list`, `--chats`, `--chat --back`, `files`, `seen` |
 | `lifeos graph` | круг общения в Telegram: имена, даты, счётчики | `collect`, `people`, `chats`, `links`, `link`, `page` |
 | `lifeos mail` | почта по IMAP, только чтение | `--list`, `--back`, `--full`, `--folder`, `--box`, `files`, `move --to`, `mkdir`, `folders`, `seen` |
