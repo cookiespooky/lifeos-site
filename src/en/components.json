@@ -148,10 +148,10 @@
    "human": "Tells how the business works and what they want to see every day. The AI proposes the description and the tabs; the person corrects it in their own words."
   },
   "money": {
-   "ru_hash": "76df00fbed",
+   "ru_hash": "ee789be749",
    "title": "Money: plan and actual",
-   "summary": "Core readers support two Russian business banks; plan-versus-actual needs a custom schema.",
-   "how": "The core reads configured bank sources. Other banks require a custom connector. Deal, tax and budget reports require a separate setup and source review; automatic matching of every payment to a deal is not included.",
+   "summary": "One Russian business bank has a separate account reader; the second adapter is unfinished, with offline diagnostics and disabled network reads. Plan-versus-actual needs a custom schema.",
+   "how": "The available reader needs bank access and configuration. Public protocol documents for the unfinished adapter exist, but authentication, session, accounts and statements require implementation; changing a flag is insufficient. Other banks need a custom connector. Deal and budget reports need a separate schema; automatic matching of every payment is not included.",
    "human": "Checks the figures against the bank and confirms what was recorded from words."
   },
   "staff-tasks": {

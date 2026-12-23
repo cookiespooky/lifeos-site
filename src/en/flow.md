@@ -11,7 +11,7 @@ Connect only the sources you choose and configure. This lists the distribution, 
   - Outlook: outlook.svg
 - Telegram: Forward important messages to a bot; personal-account reading is separately authorized. Requires tg-tool.
   - Telegram: telegram.svg
-- Banks: Two supported Russian business-bank readers. Other banks, Stripe, PayPal and automatic bank-to-deal matching are not included.
+- Banks: One Russian business bank has a configurable reader. The second bank adapter is unfinished: offline diagnostics only, network reads disabled. Other banks, Stripe, PayPal and automatic bank-to-deal matching are not included.
 - Team tasks: A configured task board; other CRM connectors require custom integration.
 - Documents: Read files; template-based HTML/PDF generation requires separate docgen and a browser for PDF.
   - Invoices

@@ -46,11 +46,16 @@ lifeos tools update                   # дополнительные инстр�
 Для локальной разработки в `tools.lock` можно указать папку в `source` вместо Git-адреса. Относительный путь
 считается от папки кода Life OS. Записи с `"development": true` не попадают в публичный экспорт.
 
-В разработческой копии панель устанавливается отдельно: `lifeos tools add lifeos-panel`. Команда
-`lifeos workspace` запускает установленную панель и передаёт ей выбранное хранилище и папку настроек.
-Без панели остальные команды ядра работают, а `workspace`, `server`, `service` и `drop` показывают команду
-установки. Сервер чата, синхронизация, службы и отложенные заметки также входят в отдельный пакет панели. После изменений
-в исходниках панели установленную копию обновляют через `lifeos tools update lifeos-panel`.
+Панель ставится отдельно из предоставленного пакета в окружение ядра:
+
+```bash
+.venv/bin/python -m pip install /path/to/lifeos_panel-0.3.1-py3-none-any.whl
+.venv/bin/lifeos-panel paths --json
+```
+
+На Windows используется `.venv/Scripts/python`. В публичном `tools.lock` пока нет панели; `tools add lifeos-panel`
+относится к разработческой копии. Команды `workspace`, `server`, `service` и `drop` передают выбранное хранилище
+отдельной панели. До открытия нужен отдельно предоставленный исходник или wheel. Сам пакет не запускает службы.
 
 ```bash
 lifeos tools add tg-tool docgen autoposter notepub
@@ -61,9 +66,9 @@ lifeos tools installed
 
 | система | что работает |
 |---|---|
-| macOS | всё |
-| Linux | всё, кроме распознавания сканов PDF; проверки идут в CI на Ubuntu |
-| Windows | код из Git Bash: `./install.sh` и `lifeos` там; Python — `winget install -e --id Python.Python.3.12 --scope user`; все проверки проходят |
+| macOS | CLI проверен в отдельных HOME/CONF на Intel Mac; чистый системный профиль ещё не проверен |
+| Linux | предусмотрен Ubuntu workflow; подтверждение точного кандидата и чистой установки учитывается отдельно; OCR сканов требует macOS |
+| Windows | CLI из Git Bash с Python 3.10+; проверка установщика в отдельном профиле и служб требуется отдельно |
 
 ## Второе хранилище
 
