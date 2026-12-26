@@ -22,7 +22,7 @@ Life OS помогает вашему ИИ-агенту — Claude Code или C
 
 | раздел | что там |
 |---|---|
-| **Начало** | что это, установка, [[varianty|варианты установки]], метод, [[klyuchi-i-bezopasnost|ключи и безопасность]] |
+| **Начало** | что это, установка, [[varianty|варианты установки]], метод, [[klyuchi-i-bezopasnost|ключи и безопасность]], [[rezervnye-kopii|копии и две машины]] |
 | **Каждый день** | [[nachalo-sessii|начало работы]], [[zametka-o-cheloveke|люди]], [[zadachi|задачи]], [[plan-dnya|план на день]], [[stranitsa-dnya|страница дня]], [[razbor-vhodyashchikh|разбор входящих]], [[idei-i-dovody|идеи]], [[resheniya|решения]], [[yazyk|язык клиентов]], [[poryadok-v-hranilishche|порядок в хранилище]] |
 | **Входящие** | [[bot|бот для входящих]], [[telegram-akkaunt|Telegram]], [[pochta|почта]], [[kalendari|календари]], [[svodka|сводка]], [[fayly|текст из файлов]] |
 | **Документы** | [[dokumenty-po-shablonu|документ по шаблону]], [[shablon-iz-dokumenta|шаблон из своего документа]] |

@@ -107,6 +107,6 @@ You can ask about your people, work and records in plain words — and get an an
 
 ### Where to start
 
-The core and separate panel are being prepared for opening. Public clone/install routes and addresses will be verified afterward. If you would like to test the system on your own projects, write to me in Telegram.
+Start with the [Life OS core](https://github.com/cookiespooky/lifeos). Open a folder in your editor and ask your agent one question it can answer from your files. For a browser interface, install the [panel](https://github.com/cookiespooky/lifeos-panel).
 
 - [Write in Telegram](https://t.me/cookiespooky)

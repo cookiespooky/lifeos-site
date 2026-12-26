@@ -70,3 +70,15 @@ updated: 2026-12-15
 | `docs/` | технические заметки, варианты установки, договор команд |
 | `tools/`, `tools.lock` | дополнительные инструменты и их закреплённые версии |
 | `.venv/` | зависимости Python |
+
+## Optional OS credential storage
+
+`LIFEOS_CREDENTIAL_STORE=keyring` explicitly selects the optional maintained Python keyring provider.
+Install and configure a secure direct OS backend first. `lifeos keys set NAME` then uses hidden local input
+and verifies the saved value; lookup is environment then keyring with no plaintext fallback. Existing files
+remain intact. Unset the variable to roll back to file lookup. Missing or locked providers fail without
+printing values. See `docs/device-secrets.md` in the core for migration, headless use and platform checks.
+
+Registered MAX, REG.RU and VK_TOKEN credentials follow the same selection. File-only integrations
+such as the external Telegram tool require a separate explicit choice of file mode. Test the tool
+itself before switching devices. Credentials for the phone plugin stay on that device.

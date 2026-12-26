@@ -46,33 +46,42 @@ lifeos tools update                   # дополнительные инстр�
 Для локальной разработки в `tools.lock` можно указать папку в `source` вместо Git-адреса. Относительный путь
 считается от папки кода Life OS. Записи с `"development": true` не попадают в публичный экспорт.
 
-Панель ставится отдельно из предоставленного пакета в окружение ядра:
+Для работы в браузере скачайте [панель 0.3.12](https://github.com/cookiespooky/lifeos-panel/releases/tag/v0.3.12). Понадобится Node.js.
+Запустите команды из папки установленного ядра. На Windows используйте Git Bash и команду `python`, если `python3` недоступна.
+Сверьте SHA-256 с `panel-release.json`. Установщик проверит файл перед запуском pip.
 
 ```bash
-.venv/bin/python -m pip install /path/to/lifeos_panel-0.3.1-py3-none-any.whl
-.venv/bin/lifeos-panel paths --json
+curl --fail --location --proto '=https' -o lifeos_panel-0.3.12-py3-none-any.whl https://github.com/cookiespooky/lifeos-panel/releases/download/v0.3.12/lifeos_panel-0.3.12-py3-none-any.whl
+python3 bin/install-panel --venv .venv --wheel lifeos_panel-0.3.12-py3-none-any.whl --sha256 a5db0be7f7213ce1d9277c0ebcbbe94e53b22b174974315b2b7ffdc1f3b8b3ab
+lifeos workspace --help
 ```
 
-На Windows используется `.venv/Scripts/python`. В публичном `tools.lock` пока нет панели; `tools add lifeos-panel`
-относится к разработческой копии. Команды `workspace`, `server`, `service` и `drop` передают выбранное хранилище
-отдельной панели. До открытия нужен отдельно предоставленный исходник или wheel. Сам пакет не запускает службы.
+В папке хранилища выполните `lifeos workspace run` и откройте в браузере адрес из терминала.
+Оставьте терминал открытым. Чтобы остановить панель, нажмите Ctrl+C.
+Для установки из полного локального комплекта сохраните папки `core/` и `packages/` рядом.
+В этом случае из `core/` выполните `python3 bin/install-panel --venv .venv --dry-run`, затем повторите без `--dry-run`.
 
 ```bash
 lifeos tools add tg-tool docgen autoposter notepub
 lifeos tools installed
 ```
 
-Сборка образца сайта использует `LIFEOS_PYTHON`, а без него ищет Python 3.10+ как `python3`, `python` или `py -3`; отдельный `python3.exe` на Windows не требуется.
+Скрипт сборки сайта сначала смотрит `LIFEOS_PYTHON`, затем проверяет Python с PyYAML в `.venv` ядра. Если такого окружения нет, он ищет Python 3.10+ по командам `python3`, `python` и `py -3`.
 
 ## Системы
 
 | система | что работает |
 |---|---|
 | macOS | CLI проверен в отдельных HOME/CONF на Intel Mac; чистый системный профиль ещё не проверен |
-| Linux | предусмотрен Ubuntu workflow; подтверждение точного кандидата и чистой установки учитывается отдельно; OCR сканов требует macOS |
-| Windows | CLI из Git Bash с Python 3.10+; проверка установщика в отдельном профиле и служб требуется отдельно |
+| Linux | Для PDF нужен браузер на базе Chromium. Для распознавания сканов нужна macOS |
+| Windows | Нужны Git Bash и Python 3.10+. После установки откройте Git Bash заново, чтобы увидеть обновлённый PATH |
 
-**Известное ограничение Windows:** сборка образца сайта с закреплённым Notepub v0.1.10 падает на синхронизации каталога артефактов (`Access is denied`). Нужна исправленная доступная версия движка и повторная проверка закреплённого пакета. Работа CLI и этот дополнительный маршрут проверяются отдельно.
+Для передачи хранилища между машинами используйте restic 0.20.0 или совместимую версию. В Ubuntu 24.04
+restic 0.16.4 умеет создавать снимки, но не поддерживает параметры восстановления, нужные для передачи.
+Команда `lifeos hub take` проверяет их до обращения к удалённому репозиторию.
+
+Для сборки сайта обновите Notepub командой `lifeos tools add notepub`. В этом комплекте закреплена версия
+v0.1.11 с исправлением записи индекса на Windows.
 
 ## Второе хранилище
 
