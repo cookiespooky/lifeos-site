@@ -52,7 +52,11 @@ h1, h2, h3, h4, p, ul, ol { margin: 0; }
 .prose a:hover { border-color: var(--ink); color: var(--ink); }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li + li { margin-top: 8px; }
-.prose code { font: 0.9em var(--font-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+.prose pre { max-width: min(100%, var(--text)); overflow-x: auto; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.prose pre code { padding: 0; border: 0; overflow-wrap: normal; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--t-small); }
+.prose th, .prose td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 9em; }
+.prose code { overflow-wrap: anywhere; font: 0.9em var(--font-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
 /* блоки шире колонки текста */
 .prose > .tiles, .prose > .cols, .prose > .tabs { max-width: none; margin-top: 28px; }
 .prose > .rows, .prose > h2 { max-width: 920px; }
@@ -84,6 +88,10 @@ h1, h2, h3, h4, p, ul, ol { margin: 0; }
 .band--dark .eyebrow { color: var(--dark-ink-2); }
 .band--dark .band__title { font-size: clamp(30px, 4vw, 52px); line-height: var(--lh-tight); }
 .band--dark .band__inner > p { color: var(--dark-ink-2); }
+.band--dark .band__inner > p a { color: var(--dark-ink); border-bottom-color: var(--dark-ink-2); }
+.band--dark .band__inner > p a:is(:hover, :focus-visible) { border-bottom-color: currentColor; }
+.band--dark .contact-title { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--dark-line); font-size: var(--t-h2); font-weight: var(--w-medium); }
+.band--dark .contact-title + .actions { margin-top: 16px; }
 .band--dark .btn { border-color: var(--dark-line); color: var(--dark-ink); background: transparent; }
 .band--dark .btn:hover { border-color: var(--dark-ink); color: var(--dark-ink); }
 .band--dark .btn--primary { background: var(--dark-ink); color: var(--ink); border-color: var(--dark-ink); }
@@ -94,16 +102,17 @@ h1, h2, h3, h4, p, ul, ol { margin: 0; }
 .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.6;
   background-image: radial-gradient(var(--line-2) 1px, transparent 1px); background-size: var(--dot-grid) var(--dot-grid);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%); mask-image: linear-gradient(180deg, transparent, #000 45%); }
-.hero__inner { position: relative; max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 72px var(--gutter) 56px; }
+.hero__inner { position: relative; max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 52px var(--gutter) 44px; }
 .hero__text { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
 .hero__title { font-size: var(--t-hero); line-height: 1.05; letter-spacing: -0.035em; font-weight: var(--w-medium); max-width: 900px; text-wrap: balance; }
-.hero__sub { font-size: var(--t-h2); line-height: 1.25; letter-spacing: -0.015em; color: var(--ink-2); margin-top: -8px; }
+.hero__sub { text-wrap: balance; font-size: var(--t-h2); line-height: 1.25; letter-spacing: -0.015em; color: var(--ink-2); margin-top: -8px; }
 .hero__lead { font-size: var(--t-lead); line-height: 1.55; color: var(--ink-2); max-width: 600px; text-wrap: pretty; }
 .hero .actions { justify-content: center; }
 
 /* ---------- кнопки ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { display: inline-block; padding: 13px 22px; border-radius: var(--radius-pill); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-weight: var(--w-medium); font-size: var(--t-small); line-height: 1.3; transition: background .2s, color .2s, border-color .2s; }
+.btn--github { display: inline-flex; gap: 10px; align-items: center; }
 .btn:hover { border-color: var(--ink); color: var(--ink); }
 .btn--primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
@@ -336,12 +345,12 @@ a.row__title:hover, .row__title a:hover { color: var(--accent); }
 /* ---------- схема в три экрана: слева — что это за экран, в центре — картинка, справа — описание выбранной точки.
    Картинки стоят вплотную: линия уходит в нижний край одной и продолжается с верхнего края следующей. ---------- */
 .flow { margin-top: 40px; }
-.flow__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px) minmax(0, 1fr); column-gap: 32px; align-items: center; }
+.flow__row { display: grid; grid-template-columns: minmax(0, 1fr) min(48%, 540px) minmax(0, 1fr); column-gap: clamp(16px, 2.4vw, 32px); align-items: center; }
 .flow__text { display: flex; flex-direction: column; gap: 12px; }
 .flow__title { font-size: var(--t-h2); line-height: 1.25; letter-spacing: -0.015em; font-weight: var(--w-medium); }
 .flow__title + p, .flow__caption { font-size: var(--t-small); line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
 .flow__canvas svg { display: block; width: 100%; height: auto; overflow: visible; }
-.flow__side { flex-direction: column; gap: 10px; min-height: 130px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.flow__side { overflow-wrap: anywhere; flex-direction: column; gap: 10px; min-height: 130px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 /* карточка точки видна всегда: пока ничего не выбрано — подсказка; при смене точки текст проявляется заново */
 .flow__side.is-fresh .flow__caption, .flow__side.is-fresh .graph__label { animation: flow-fresh .2s ease both; }
 @keyframes flow-fresh { from { opacity: 0.15; } to { opacity: 1; } }
@@ -368,19 +377,27 @@ a.row__title:hover, .row__title a:hover { color: var(--accent); }
 .flow__word:hover text, .flow__word.is-on text, .flow__word:focus-visible text { fill: var(--ink); text-decoration: underline; }
 /* шторка снизу: на узком экране в ней описание точки, на которую нажали */
 .sheet { display: none; }
+@media (max-width: 540px) {
+  .flow__canvas { margin-inline: -8px; }
+  .flow__node { pointer-events: bounding-box; }
+  .flow__group text { font-size: 16px; }
+  .flow__app text { font-size: 14px; }
+  .flow__word text { font-size: 15px; }
+  .flow__part text { font-size: 21px; }
+}
 @media (max-width: 860px) {
   .flow__row { grid-template-columns: minmax(0, 1fr); }
   .flow__side { display: none !important; }
   /* описание экрана стоит над картинкой; линия от предыдущей картинки гаснет к тексту и проявляется снова под ним */
-  .flow__text { position: relative; align-items: center; text-align: center; padding: 44px 0; }
+  .flow__text { position: relative; align-items: center; text-align: center; padding: 28px 0; }
   .flow__row--1 .flow__text { padding-top: 0; }
   .flow__row + .flow__row .flow__text::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
     background: linear-gradient(180deg, var(--line-2), transparent 30%, transparent 70%, var(--line-2)); }
   .flow__text > * { position: relative; }
   .sheet { display: flex; flex-direction: column; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; padding: 22px var(--gutter) 28px;
     background: var(--surface); border-top: 1px solid var(--line-2); border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -12px 40px color-mix(in srgb, var(--ink) 14%, transparent);
-    transform: translateY(105%); transition: transform .3s ease; }
-  .sheet.is-open { transform: none; }
+    visibility: hidden; transform: translateY(105%); transition: transform .3s ease, visibility .3s; }
+  .sheet.is-open { visibility: visible; transform: none; }
   .sheet strong { font-size: var(--t-h3); line-height: 1.3; font-weight: var(--w-medium); padding-right: 36px; }
   .sheet p { font-size: var(--t-small); line-height: 1.55; color: var(--ink-2); }
   .sheet__close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; background: none; font: inherit; font-size: 26px; line-height: 1; color: var(--ink-3); cursor: pointer; }
@@ -421,8 +438,6 @@ a.row__title:hover, .row__title a:hover { color: var(--accent); }
   .drawer__btn { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
   .drawer__btn img { width: 20px; height: 20px; flex: none; }
   .drawer__btn.btn--primary img { background: var(--bg); border-radius: 50%; }
-  .drawer__btn.is-soon { opacity: 0.45; border-style: dashed; cursor: default; }
-  .drawer__btn.is-soon:hover { border-color: var(--line-2); }
 }
 @media (prefers-reduced-motion: reduce) { .drawer, .drawer__shade { transition: none; } }
 
@@ -586,7 +601,7 @@ a.row__title:hover, .row__title a:hover { color: var(--accent); }
 .band__inner > .lm + p + .tabs { margin-top: 64px; }
 
 /* ---------- способы получить: две крупные ссылки со значком ---------- */
-.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap); margin-top: 40px; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--gap); margin-top: 40px; }
 .way { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); transition: border-color .2s, background .2s; }
 .way:hover { border-color: var(--ink); color: var(--ink); }
 .way__icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--bg); margin-bottom: 8px; }
@@ -602,7 +617,7 @@ a.row__title:hover, .row__title a:hover { color: var(--accent); }
 .way--still:hover { border-color: var(--line-2); }
 .band--dark .way--still:hover { border-color: var(--dark-line); background: transparent; }
 /* заголовок группы карточек ({{ways Заголовок}}): в полосе их может быть несколько */
-.ways__title { margin: 72px 0 0; font-size: var(--t-small); font-weight: var(--w-medium); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.ways__title { margin: 40px 0 0; font-size: var(--t-small); font-weight: var(--w-medium); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
 .band--dark .ways__title { color: var(--dark-ink-2); }
 .ways__title + .ways { margin-top: 20px; }
 @media (min-width: 640px) { .ways--pairs { grid-template-columns: repeat(2, 1fr); } }
@@ -632,6 +647,7 @@ a.row__title:hover, .row__title a:hover { color: var(--accent); }
 
 /* отступ под заголовками второго уровня — в полтора раза больше обычного шага (Антон, 13.10): 24 → 36, 40 → 60, 36 → 54, 18 → 27, 12 → 18 */
 .band__inner > .band__title + * { margin-top: 36px; }
+.band--dark .band__inner > .band__title + p { margin-top: 22px; }
 .band__inner > .band__title + .tiles, .band__inner > .band__title + .cols, .band__inner > .band__title + .tabs, .band__inner > .band__title + .ways { margin-top: 60px; }
 .band__inner > .band__title + .lm { margin-top: 54px; }
 .prose h2 + * { margin-top: 27px; }

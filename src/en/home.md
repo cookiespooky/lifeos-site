@@ -2,34 +2,45 @@
 type: home
 slug: life-os
 title: "Life OS"
-description: "All your work in one place: messages, email, documents, tasks, ideas and money are linked into one system you can simply ask."
-kicker: "A process management ecosystem"
+description: "Life OS is open source. Ask your AI agent to find tasks, decisions and documents in your files."
+kicker: "Open source · MIT"
 hero_title: "All your work in one place"
-hero_sub: "No manual input. Just ask"
+hero_sub: "Ask a question and see the source"
 ---
 
-Messages, email, documents, tasks, ideas and money are linked into one system that lives on your own computer.
+Life OS helps your AI agent track tasks, people and decisions in a folder on your computer. Ask “What did we promise the client?” and get an answer with links to the original records.
+
+- [Get started](#start)
+- [View on GitHub](https://github.com/cookiespooky/lifeos)
 
 ## Why Life OS {#why}
 
-### Five things that an AI chat and a set of separate apps do not have.
+### Pick up where you left off
 
 {{benefits}}
-- Remembers everything: In an AI chat every conversation starts from zero. Here everything that came in and everything decided is recorded and linked — every day the system knows more about your business.
-- Your data stays with you: Records are kept on your computer or on your own server, as ordinary files. Access keys are stored separately from them.
-- You decide: The system suggests a decision and shows what it is based on. It does not act on it without your confirmation.
-- Low running cost: Local collection, counting and document assembly do not call AI. Provider subscriptions, API requests, paid sources and hosting have their own costs.
-- Fitted to your business: The system is set up for each business separately: your documents, your deal stages, your rules for counting money.
+- History: Each conversation can start from the decisions and open tasks saved in your folder.
+- Your files: Read and edit your records in any text editor, even without an agent.
+- Sources: Follow a link from an answer to the document or message it came from.
+- Costs: The code is free. Your agent, paid services and hosting may cost extra.
+- Your workflow: Choose the sources, templates and rules that fit your work.
 
-## What is included
+## Where to use Life OS
 
-Core: method, agent instructions, local files, tasks and configured sources. Telegram uses separate tg-tool, documents use docgen, Threads posting uses Autoposter. The browser, chat, phone sync and Obsidian plugin require separate lifeos-panel. The deal example below illustrates a custom setup, not a bundled CRM. Other bank and CRM connectors and automatic bank-to-deal matching are not included. Choose an independent backup separately.
+### Work from your computer or phone
+
+{{ways | rows}}
+- Dashboard and chat: Use the panel in your browser or install it as a phone app (PWA). Choose the tasks and metrics you want to see. | dashboard.svg | —
+- Obsidian: Read and edit your files, ask questions from a page and sync your records with your phone. | obsidian.svg | —
+- Telegram: Forward messages to your bot to save them or turn them into tasks. | telegram.svg | —
+- Editor or terminal: Keep using your AI agent in VS Code or the terminal. It can find past decisions and open tasks in your files. | vscode.svg | —
+
+Life OS runs on your computer or a server. The extra tools are open source too. Your agent can suggest what you need and set it up with your permission.
 
 ## How it works {#how}
 
-### Everything that comes in and everything you do lands on one map and on the dashboard.
+### From a client message to a task
 
-The example is a furniture workshop: two deals, clients, invoices, documents. Under each map, the same steps in words.
+Follow two orders through a furniture workshop. This example uses the workshop’s own deal stages, payment rules and dashboard.
 
 #### Message
 
@@ -39,7 +50,7 @@ The system reads a message or an email and matches it with what is already recor
 from, open tasks, past correspondence. Then it records what follows from it. The result shows in the summary and on
 the dashboard.
 
-1. Message or email — Chats and email: everything that came in.
+1. Message or email — Forward a message to your bot or connect your mailbox.
 2. Matching — The person's history, open tasks, past correspondence.
 3. Record — A line in the person's history, a new task.
 4. Summary and dashboard — Who is waiting for an answer, what changed, what follows from it.
@@ -90,23 +101,3 @@ You can ask about your people, work and records in plain words — and get an an
 1. Question — In plain words, from the computer or the phone.
 2. Search — Across everything you have recorded.
 3. Answer — With links to the records it comes from.
-
-## How to get it {#start .dark}
-
-### Where the system runs and how you work with it
-
-{{ways Where it runs | rows}}
-- On your own computer: Your records and all the work always stay on one device. | laptop.svg | —
-- On a server: At home, in the office or in the cloud. The system runs all the time, and you can open it from any device. | server.svg | —
-
-{{ways How you work with it | rows}}
-- Dashboard: A page in the browser: what needs attention today, work, money, people and tasks. | dashboard.svg | —
-- Obsidian: The same records as plain files in Obsidian — with the dashboard and questions to the system right inside a record. | obsidian.svg | —
-- Intake bot: Forward important messages to your tg-tool bot; browser pages and chat require the separate panel. | telegram.svg | —
-- VS Code or terminal: If you already work with AI in an editor or a terminal, the system plugs in there too. | vscode.svg | —
-
-### Where to start
-
-Start with the [Life OS core](https://github.com/cookiespooky/lifeos). Open a folder in your editor and ask your agent one question it can answer from your files. For a browser interface, install the [panel](https://github.com/cookiespooky/lifeos-panel).
-
-- [Write in Telegram](https://t.me/cookiespooky)

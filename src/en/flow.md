@@ -4,39 +4,59 @@ type: flow
 
 ## What comes in
 
-Connect only the sources you choose and configure. This lists the distribution, not every application you use.
+Start with files on your computer. Your agent can connect the inboxes, task boards and analytics you choose.
 
-- Email: Read a configured mailbox without marking messages as read.
+- Email: Find emails about a particular job without marking messages as read.
   - Gmail: gmail.svg
   - Outlook: outlook.svg
-- Telegram: Forward important messages to a bot; personal-account reading is separately authorized. Requires tg-tool.
+- Social: Forward Telegram messages to your bot or connect your Threads account to see how your posts perform.
   - Telegram: telegram.svg
-- Banks: One Russian business bank has a configurable reader. The second bank adapter is unfinished: offline diagnostics only, network reads disabled. Other banks, Stripe, PayPal and automatic bank-to-deal matching are not included.
-- Team tasks: A configured task board; other CRM connectors require custom integration.
-- Documents: Read files; template-based HTML/PDF generation requires separate docgen and a browser for PDF.
+  - Threads: threads.svg
+- Banks: One Russian business bank supports statement imports. A second adapter only checks settings offline.
+  - Statements
+- Team tasks: Review assignments and deadlines from your team’s task board.
+  - Assignments
+  - Deadlines
+- Documents: Find an invoice or contract and follow the link back to the file.
   - Invoices
   - Contracts
+- Website: See where your visitors came from and which searches led them to your site.
+  - Site traffic
+  - Search
 
 ## Life OS
 
-The core works with local files. The selected agent sends the context it reads to its provider; local CLI counting does not call AI.
+Life OS finds tasks and checks dates locally. A cloud agent sends relevant excerpts to its provider to answer your questions.
 
 - Finds: Source records, open tasks and dated decisions within the selected scope.
 - Records: The agent saves agreed facts with sources and labels its own text separately.
-- Counts: Tasks and dates by explicit rules. A semantic payment-to-deal match still needs review.
-- Asks: Unknown data stays unknown until there is a source or an answer.
-- Keeps: Ordinary files on your machine. Configure independent backups separately.
+- Counts: Compare site visits and engagement with your posts from week to week.
+- Asks: When a detail is missing from your files, the agent asks you about it.
+- Keeps: Your files stay on your machine. Ask your agent to set up encrypted backups.
+- Links: Follow a task back to the original agreement and related documents.
 
 ## What you get
 
-Files remain readable without a panel. Additional interfaces and external actions are separate choices.
+Review your day, check deadlines or ask the agent to draft content for a channel you choose.
 
 - Tasks: Open items and explicit due dates from your files.
   - Personal
   - Work
-- Documents: HTML or PDF through docgen, reviewed before sending.
+- Documents: Review a contract or invoice in HTML or PDF before sending it.
   - Contracts
   - Invoices
-- Summary: An agent reviews selected incoming items on request.
-- Panel: Browser workspace, chat, phone sync and Obsidian plugin require separate lifeos-panel; company dashboards require a custom schema.
-- Content: Drafts and separate Autoposter for Threads. Publishing requires your approval and explicitly enabled sending.
+- Summary: See who is waiting for a reply, which deadlines are approaching and what changed today.
+  - Inbox
+  - Calendar
+- Panel: Use your dashboard and chat in a browser or on your phone as a web app (PWA). Choose the metrics you want to see.
+  - Browser
+  - Phone
+- Analytics: Compare weekly visits, search clicks and engagement with your posts.
+  - Site traffic
+  - Search
+  - Social media
+- Content: Draft Threads and Telegram posts, scripts for Reels and articles for your site. Schedule approved posts on Threads.
+  - Threads
+  - Reels
+  - Telegram
+  - Website

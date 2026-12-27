@@ -5,7 +5,7 @@ title: Справочник команд
 description: "Все команды lifeos этой версии: что делает каждая, что читает и пишет, основные подкоманды. Для технических читателей и агента."
 section: "8 · Техническое"
 order: 10
-updated: 2026-12-15
+updated: 2026-12-27
 ---
 
 Агенту знать команды не нужно — их вызывают навыки. Справочник для тех, кто работает руками или проверяет агента.
@@ -33,6 +33,17 @@ updated: 2026-12-15
 | `lifeos docgen` | документ из заметки по правилам хранилища (инструмент `docgen`) | `--check`, `--blank`, `--html`, `--next` |
 | `lifeos docgen render` | документ из шаблона и готовых полей, без хранилища | `--fields`, `--out`, `--check`, `--blank`, `--html`, `--force` |
 | `lifeos component` | каталог продукта или услуги для сайта | `new`, `how`, `human`, `status`, `log`, `set`, `list`, `check`, `export` |
+
+## Проверка, панель и копии
+
+| команда | что делает |
+|---|---|
+| `lifeos doctor` | проверяет локальную установку без обращения к аккаунтам |
+| `lifeos update-plan --json` | показывает готовность к обновлению |
+| `lifeos workspace run` | запускает [[panel|панель в браузере]] из папки хранилища |
+| `lifeos workspace check` | проверяет страницы панели |
+| `lifeos backup --dry-run --json` | показывает план [[rezervnye-kopii|резервного копирования]] |
+| `lifeos hub status --offline --json` | показывает локальное состояние при работе на двух компьютерах |
 
 ## Входящие
 
@@ -66,6 +77,14 @@ updated: 2026-12-15
 | `lifeos yadirect` | кампания Директа черновиками; запись с `--yes` | `status`, `check`, `push`, `moderate`, `stats`, `reset`, `token`; `--sandbox` |
 | `lifeos post` | очередь постов с одобрением (инструмент `autoposter`) | `check`, `run --dry-run`, `mark` |
 | `lifeos threads` | статистика Threads | `summary`, `viral`, `engaged` |
+| `lifeos metrics` | сводка по сайту из Яндекс Метрики и Вебмастера | `site`, `site --dry-run` |
+
+## Учёт сделок
+
+Команда `lifeos model` проверяет записи компании и пересчитывает страницы по её правилам.
+Она требует [отдельного пакета lifeos-model](https://github.com/cookiespooky/lifeos/blob/main/docs/optional-workflows.md).
+Установка ядра и панели этот пакет не добавляет. Если команда сообщает `lifeos-model is not installed`,
+для её запуска нужен проверенный установочный файл пакета. Для обычных задач и чата он не требуется.
 
 ## Примеры и проверки
 

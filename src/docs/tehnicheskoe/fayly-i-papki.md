@@ -5,7 +5,7 @@ title: Файлы и папки
 description: "Что где лежит: хранилище, состояние, ключи, папка кода. Что попадает в git, а что — нет."
 section: "8 · Техническое"
 order: 30
-updated: 2026-12-15
+updated: 2026-12-27
 ---
 
 ## Три места
@@ -71,14 +71,15 @@ updated: 2026-12-15
 | `tools/`, `tools.lock` | дополнительные инструменты и их закреплённые версии |
 | `.venv/` | зависимости Python |
 
-## Optional OS credential storage
+## Ключи в системном хранилище
 
-`LIFEOS_CREDENTIAL_STORE=keyring` explicitly selects the optional maintained Python keyring provider.
-Install and configure a secure direct OS backend first. `lifeos keys set NAME` then uses hidden local input
-and verifies the saved value; lookup is environment then keyring with no plaintext fallback. Existing files
-remain intact. Unset the variable to roll back to file lookup. Missing or locked providers fail without
-printing values. See `docs/device-secrets.md` in the core for migration, headless use and platform checks.
+По умолчанию Life OS ищет ключи в файлах. Чтобы пользоваться системным хранилищем, сначала настройте
+`keyring` и проверьте, что он обращается к защищённому хранилищу ОС. Затем задайте
+`LIFEOS_CREDENTIAL_STORE=keyring`. Команда `lifeos keys set ИМЯ` запросит значение скрытым вводом и проверит запись.
 
-Registered MAX, REG.RU and VK_TOKEN credentials follow the same selection. File-only integrations
-such as the external Telegram tool require a separate explicit choice of file mode. Test the tool
-itself before switching devices. Credentials for the phone plugin stay on that device.
+Переменные окружения сохраняют приоритет. Если системное хранилище заблокировано, команда сообщит об ошибке.
+Чтобы вернуться к прежним файлам, уберите переменную `LIFEOS_CREDENTIAL_STORE`. Сами файлы сохраняются.
+
+Настройка относится и к зарегистрированным ключам MAX, REG.RU и VK_TOKEN. Для инструментов, которые работают
+только с файлами, в том числе tg-tool, выберите файловый режим. Ключи плагина на телефоне остаются на устройстве.
+[Порядок перехода и проверки](https://github.com/cookiespooky/lifeos/blob/main/docs/device-secrets.md).

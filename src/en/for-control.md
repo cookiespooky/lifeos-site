@@ -12,6 +12,8 @@ description: "One page with what is urgent: forgotten, overdue, unpaid, missing.
 A manager does not need to know everything, only what needs their decision today. Here it is gathered on one page from
 the same records the work is done in — nothing has to be filled in separately.
 
+You can set up this view in Life OS. You choose the fields, deal stages and deadlines for your team.
+
 ## Example
 
 {{example}}

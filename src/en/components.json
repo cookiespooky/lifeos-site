@@ -106,10 +106,10 @@
    "human": "Opens the day and writes into it whatever seems useful. Nothing has to be filled in daily."
   },
   "home": {
-   "ru_hash": "5547810be4",
+   "ru_hash": "5a0470c622",
    "title": "Home page",
-   "summary": "The separate panel shows the blocks selected by the owner.",
-   "how": "Requires separate lifeos-panel. Blocks read permitted records or cached snapshots; dates and incomplete sources can affect figures. Pages are configured in the vault; owner-specific summaries are not bundled core features.",
+   "summary": "Your Life OS home page shows the tasks, events and metrics you choose.",
+   "how": "Your agent helps you set up the page. The figures depend on which sources you connect and when they last updated.",
    "human": "Looks and taps: tick a task, open a day, refresh the data. Nothing needs to be typed in."
   },
   "calendar": {
@@ -134,10 +134,10 @@
    "human": "Forwards the correspondence and documents of the deal and answers questions when something does not add up."
   },
   "today": {
-   "ru_hash": "a8b3ba4212",
+   "ru_hash": "45ee00a122",
    "title": "The “Today” page",
-   "summary": "A page in the separate panel combines selected blocks; company rules are configured separately.",
-   "how": "Requires separate lifeos-panel and vault pages. Tasks come from records and source snapshots may be stale. Forgotten-deal and missing-document lists require a custom business schema not bundled with the public core.",
+   "summary": "The Today page brings together tasks and other items that need attention.",
+   "how": "Tasks come from your files. Tell the agent which rules to use when checking deals and missing documents. Connected sources may take time to update.",
    "human": "Opens the page and goes down the list. Sets the rules once."
   },
   "kinds": {
@@ -183,11 +183,11 @@
    "human": "Connects each network once. Asks for an analysis of the posts that took off when there are enough of them, and decides which conclusions to trust."
   },
   "phone": {
-   "ru_hash": "1ea75fdf1c",
+   "ru_hash": "eb03d5dcbb",
    "title": "Phone",
-   "summary": "Phone intake uses a separate bot; browser pages, chat and sync require the separate panel.",
-   "how": "Intake requires tg-tool. Browser pages, chat and sync require lifeos-panel, a running computer, connection setup and HTTPS for remote access. Core installation does not include or connect the panel. Sync conflicts are checked separately.",
-   "human": "Presses the sync button when both devices are nearby."
+   "summary": "On your phone you can check your dashboard, chat with the agent, forward messages to a bot or sync your Obsidian files.",
+   "how": "Your agent helps you set up HTTPS access. While your computer or server is running Life OS, you can open the panel in your browser or install it as a phone app (PWA). File sync for Obsidian is optional.",
+   "human": "Open Life OS from your phone’s home screen and check for conflicting file versions when syncing."
   }
  }
 }

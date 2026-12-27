@@ -13,6 +13,8 @@ When there are many deals and contacts, some of them get forgotten: nobody calle
 conversation was never picked up again. Here every deal and every person has their own page, and you can see where
 nothing has happened for a long time.
 
+You can set up this view in Life OS. You choose the fields, deal stages and deadlines for your team.
+
 ## Example
 
 {{example}}

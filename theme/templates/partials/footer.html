@@ -1,10 +1,16 @@
-{{- if and .Settings.cta_title (ne .Page.Type "home") }}
-<section class="band band--dark">
+{{- if .Settings.cta_title }}
+<section class="band band--dark" id="start">
   <div class="band__inner">
     <p class="eyebrow"><span>{{ .Settings.cta_kicker }}</span></p>
     <h2 class="band__title">{{ .Settings.cta_title }}</h2>
     <p>{{ .Settings.cta_text }}</p>
-    <div class="actions"><a class="btn btn--primary" href="{{ .Settings.contact_url }}">{{ .Settings.cta_button }}</a></div>
+    <div class="actions">
+      <a class="btn btn--primary btn--github" href="{{ .Settings.github_url }}"><img src="{{ .AssetsBase }}/logos/github.svg" alt="" width="22" height="22" />{{ .Settings.github_label }}</a>
+    </div>
+    <h3 class="contact-title">{{ .Settings.cta_questions }}</h3>
+    <div class="actions">
+      <a class="btn" href="{{ .Settings.contact_url }}">{{ .Settings.cta_button }}</a>
+    </div>
   </div>
 </section>
 {{- end }}
@@ -19,6 +25,7 @@
       {{- if .Settings.apply_label }}
       <a href="{{ .BaseURL }}/#start">{{ .Settings.apply_label }}</a>
       {{- end }}
+      {{- if .Settings.github_url }}<a href="{{ .Settings.github_url }}">{{ .Settings.github_label }}</a>{{ end }}
     </nav>
     <span>{{ .Settings.footer_note }}</span>
   </div>

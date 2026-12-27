@@ -409,16 +409,20 @@ def flow(sections):
     """Схема в три экрана сверху вниз: что поступает → Life OS → что получается. У каждого экрана своя картинка; линия
     уходит в нижний край одной и продолжается с верхнего края следующей, поэтому экраны стоят вплотную."""
     W, CX = 600, 300
-    data = lambda title, kind, cap: f'tabindex="0" role="button" data-title="{esc(title)}" data-kind="{esc(kind)}" data-caption="{esc(cap)}"'
+
+    def data(title, kind, cap):
+        return f'tabindex="0" role="button" data-title="{esc(title)}" data-kind="{esc(kind)}" data-caption="{esc(cap)}"'
 
     def fan(sec, nodes, down):
         """Точки в ряд и их источники: down — линии приходят сверху (выход), иначе уходят вниз (вход)."""
-        JOIN = 70                                   # прямой отрезок линии у стыка экранов: он и есть отступ между ними
-        H = 380 + JOIN if down else 350 + JOIN
-        gy, d = (120 + JOIN, 1) if down else (220, -1)
+        JOIN = 38  # Straight section connecting the two diagrams.
+        depth = max((len(kids) for _, _, kids in nodes), default=0)
+        gy = 120 + JOIN if down else 96 + 26 * depth
+        cell = W / len(nodes)
+        H = gy + 110 + 22 * depth if down else gy + 130 + JOIN
         edges, marks, pulses = [], [], []
         for i, (g, cap, kids) in enumerate(nodes):
-            gx = round(W * (i + 0.5) / len(nodes), 1)
+            gx = round(cell * (i + 0.5), 1)
             path = (f'M{CX} 0 L{CX} {JOIN} C{CX} {JOIN + 70} {gx} {gy - 70} {gx} {gy}' if down
                     else f'M{gx} {gy} C{gx} {gy + 70} {CX} {H - JOIN - 70} {CX} {H - JOIN} L{CX} {H}')
             edges.append(f'<path class="flow__edge" d="{path}"/>')
@@ -432,7 +436,7 @@ def flow(sections):
                     edges.append(f'<line class="flow__edge" x1="{gx}" y1="{gy + 48}" x2="{gx}" y2="{gy + 80}"/>')   # от подписи точки к её списку
                 for j, (t, _) in enumerate(kids):
                     y = gy + 96 + 22 * j
-                    kid.append(f'<g class="flow__node flow__word" {data(t, g, cap)}><rect x="{gx - 58}" y="{y - 10}" width="116" height="20" rx="4"/><text x="{gx}" y="{y + 5}">{esc(t)}</text></g>')
+                    kid.append(f'<g class="flow__node flow__word" {data(t, g, cap)}><rect x="{gx - cell / 2 + 2}" y="{y - 10}" width="{cell - 4}" height="20" rx="4"/><text x="{gx}" y="{y + 5}">{esc(t)}</text></g>')
             elif kids:
                 icons = any(f for _, f in kids)
                 wide = max(len(t) for t, _ in kids) * 7.2 + (22 if icons else 0)   # ширина столбца — по самой длинной строке
@@ -451,8 +455,8 @@ def flow(sections):
 
     def core(sec, nodes):
         """Сама система: линия проходит сверху вниз через центр, вокруг — что в ней происходит."""
-        H, CY = 560, 280                            # сверху и снизу — по 70 единиц прямой линии: отступ от соседних экранов
-        left = [(130, 165), (95, 280), (130, 395)]
+        H, CY = 380, 190
+        left = [(130, CY - 112), (95, CY), (130, CY + 112)]
         spots = left + [(W - x, y) for x, y in left]
         if len(nodes) > len(spots):
             errors.append(f'в разделе «{sec}» точек больше {len(spots)} — на схеме мест нет')
@@ -497,7 +501,7 @@ def ways(lines, name, title=''):
     выбор, а не действие). `{{ways Заголовок}}` ставит над карточками заголовок группы: групп в полосе может быть
     несколько. После заголовка через « | » — вид группы: `split` — встать в колонку слева, рядом со следующей
     группой (её собирает home()), `rows` — компактные строки (значок слева от текста)."""
-    title, _, opt = title.partition(' | ')
+    title, _, opt = title.partition('|')
     opt = opt.split()
     items = [l for l in lines if l.startswith('- ')]
     cls = ['ways'] + (['ways--rows'] if 'rows' in opt else ['ways--pairs'] if len(items) == 4 and not opt else [])
@@ -516,7 +520,7 @@ def ways(lines, name, title=''):
         tag, end = (('<div class="way way--soon">', '</div>') if soon else ('<div class="way way--still">', '</div>') if still
                     else (f'<a class="way" href="{esc(parts[2])}">', '</a>'))
         arrow = '' if soon or still else ' <span aria-hidden="true">→</span>'
-        out.append(f'{tag}<span class="way__icon"><img src="/assets/logos/{esc(parts[1])}" alt="" width="28" height="28" loading="lazy"></span>'
+        out.append(f'{tag}<span class="way__icon"><img src="/assets/logos/{esc(parts[1])}" alt="" width="28" height="28"></span>'
                    f'<span class="way__body"><span class="way__title">{esc(typo(head))}{arrow}</span><span class="way__text">{esc(text)}</span></span>{end}')
     return '\n'.join(out + ['</div>', '</div>'])
 

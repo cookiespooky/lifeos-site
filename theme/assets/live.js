@@ -202,7 +202,12 @@
     /* своя точка схемы появляется, и от неё растут её связи */
     function reveal(id, later) {
       by[id].g.classList.remove('is-hid');
-      edges.forEach(function (e) { if ((e.a.n.id === id || e.b.n.id === id) && e.l.classList.contains('is-hid')) { if (still) e.l.classList.remove('is-hid'); else grow(e, id, later); } });
+      edges.forEach(function (e) {
+        if (e.a.n.id !== id && e.b.n.id !== id) return;
+        if (!e.l.classList.contains('is-hid')) return;
+        if (still || !later) e.l.classList.remove('is-hid');
+        else grow(e, id, later);
+      });
     }
     function conceal() {
       for (var id in by) if (by[id].extra) by[id].g.classList.add('is-hid');
@@ -318,9 +323,13 @@
         grown = true; G.build(S.later, function () { S.later(function () { start(again); }, 500); });
       }
       function again() { box.classList.add('is-fade'); S.later(cycle, 800); }
-      reset();
-      if (still) { G.showAll(); final(); return; }
-      G.hideAll();
+      // Keep a complete example visible before playback and between visits.
+      function preview() {
+        box.classList.remove('is-fade');
+        reset(); G.showAll(); final();
+      }
+      preview();
+      if (still) return;
       /* схема идёт, когда она на экране и её вкладка выбрана: невыбранные панели лежат под выбранной скрытыми
          (visibility, не display — styles.css, «вкладки одной высоты»), а наблюдатель видимость не замечает, поэтому
          переключение вкладки — свой сигнал. Перезапуск — только когда схема была скрыта и снова видна. */
@@ -328,7 +337,9 @@
       var seen = false, shown = false;
       function check() {
         var on = seen && (!panel || getComputedStyle(panel).visibility === 'visible');
-        if (on === shown) return; shown = on; stop(); if (on) cycle();
+        if (on === shown) return;
+        shown = on; stop();
+        if (on) cycle(); else preview();
       }
       whenSeen(box, function (v) { seen = v; check(); });
       if (tabs) tabs.addEventListener('change', check);

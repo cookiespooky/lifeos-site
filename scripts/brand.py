@@ -17,10 +17,10 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "static"
 INK, BG, ACCENT = "#1B2128", "#F5F6F7", "#3E5368"
-TEXT = {"ru": ("Все дела в одном месте", "Без ручного ввода. Достаточно только спросить", "Сообщения, письма, документы, задачи, мысли и финансы —",
-               "одна система на вашем компьютере.", "lifeos.antonlozhkin.ru"),
-        "en": ("All your work in one place", "No manual input. Just ask", "Messages, email, documents, tasks, ideas and money —",
-               "one system on your own computer.", "lifeos.antonlozhkin.ru/en")}
+TEXT = {"ru": ("Все дела в одном месте", "Ответы со ссылками на ваши файлы", "Задачи, решения и документы в одной папке.",
+               "Открытый код Life OS на GitHub.", "lifeos.antonlozhkin.ru"),
+        "en": ("All your work in one place", "Ask a question and see the source", "Tasks, decisions and documents in one folder.",
+               "Find Life OS on GitHub.", "lifeos.antonlozhkin.ru/en")}
 FONTS = Path("/System/Library/Fonts/Supplemental")
 
 SVG = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
